@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alzureiqi.dev/sitemap.xml

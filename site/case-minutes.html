@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Minutes · Ammar Alzureiqi</title>
+<meta name="description" content="Software engineer, MLOps / AIOps at Mobility Global. I work on ML infrastructure (Kubernetes, model serving, LLM inference) and build agentic AI systems with LangGraph and MCP." />
+<link rel="icon" href="/favicon.png" />
+<link rel="canonical" href="https://alzureiqi.dev/case-minutes.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Minutes · Ammar Alzureiqi" />
+<meta property="og:description" content="Software engineer, MLOps / AIOps at Mobility Global. I work on ML infrastructure (Kubernetes, model serving, LLM inference) and build agentic AI systems with LangGraph and MCP." />
+<meta property="og:url" content="https://alzureiqi.dev/case-minutes.html" />
+<meta property="og:image" content="https://alzureiqi.dev/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Geist+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet" />
+<script>try { const t = localStorage.getItem('v7-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="site.css?v=32" />
+<link rel="stylesheet" href="work-alt.css?v=32" />
+<style>
+/* Case page for direction B: the detail the Work list leaves out, set with the same restraint. */
+.back { display:inline-block; font-size:15px; text-decoration:none; color:var(--muted); margin-bottom:32px; }
+.back:hover { color:var(--ink); }
+.alt .plate { margin-bottom:36px; }
+.lede { font-size:19px; line-height:1.6; margin:0 0 32px; max-width:640px; }
+.facts { margin:0; border-top:1px solid var(--line); }
+.facts div { display:grid; grid-template-columns:120px 1fr; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); font-size:15px; }
+.facts dt { color:var(--muted); } .facts dd { margin:0; }
+.alt section { margin-bottom:72px; }
+.alt h2 { font-size:20px; font-weight:550; letter-spacing:-.015em; margin-bottom:12px; }
+.alt section > p { font-size:16.5px; line-height:1.7; max-width:640px; }
+
+/* the shared diagram, out of its card */
+.alt .flow { background:none; border:0; border-radius:0; padding:28px 0; margin:20px 0 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.alt .flow .node rect { fill:var(--bg); }
+.alt .flow .pulse { animation-duration:6s; stroke-opacity:.45; }
+
+.nums { margin:20px 0 0; }
+.nums div { display:grid; grid-template-columns:140px 1fr; gap:16px; align-items:baseline; padding:14px 0; border-top:1px solid var(--line); }
+.nums div:last-child { border-bottom:1px solid var(--line); }
+.nums dt { font-size:26px; font-weight:500; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.nums dd { margin:0; font-size:15.5px; line-height:1.55; }
+.choices p { font-size:16.5px; line-height:1.7; max-width:640px; margin:0 0 16px; }
+.choices b { font-weight:600; }
+.next { display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding-top:20px; }
+@media (max-width:640px) {
+  .lede { font-size:17.5px; }
+  .facts div { grid-template-columns:88px 1fr; }
+  .nums div { grid-template-columns:1fr; gap:2px; } .nums dt { font-size:22px; }
+  .alt .flow { overflow-x:auto; -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent); mask-image:linear-gradient(90deg,#000 85%,transparent); } .alt .flow svg { min-width:560px; }
+}
+</style>
+<link rel="stylesheet" href="page.css?v=32" />
+</head>
+<body data-page="work">
+<header class="phead">
+  <div><h1>Minutes</h1><p class="role">On-device meeting intelligence, 2026</p></div>
+</header>
+<main class="alt">
+  <a class="back" href="work.html">← All work</a>
+  <div class="plate" data-plate="minutes"></div>
+  <p class="lede">Minutes records or imports a meeting, transcribes it and tells the speakers apart on the Apple Neural Engine, then runs a traced agent graph that writes the minutes, decisions and action items. Nothing leaves the machine unless you opt into a cloud model.</p>
+  <dl class="facts">
+    <div><dt>Runs on</dt><dd>macOS, Apple silicon</dd></div>
+    <div><dt>Models</dt><dd>A local model by default; Claude optional</dd></div>
+    <div><dt>Built with</dt><dd>Rust, Tauri, Swift, CoreML, Ollama, SQLite</dd></div>
+  </dl>
+
+  <section style="margin-top:72px">
+    <h2>How it works</h2>
+    <p>A Swift sidecar runs speech recognition and diarization through CoreML and streams segments to a Rust core. An agent graph reads the transcript and writes each part of the minutes as a separate, traced step.</p>
+    <figure class="flow" tabindex="0" aria-label="Pipeline diagram, scrolls sideways on small screens" data-flow='[[["Audio", "mic · file"]], [["ASR", "Parakeet · CoreML"], ["Diarization", "speaker turns"]], [["Agent graph", "local LLM or Claude", "k"]], [["Minutes", ""], ["Decisions", ""], ["Action items", ""]]]'></figure>
+  </section>
+
+  <section class="choices">
+    <h2>Decisions</h2>
+    <p><b>Speech on the Neural Engine.</b> Running ASR through CoreML keeps the CPU and GPU free for the language model, and keeps audio on the machine.</p>
+    <p><b>Routed models.</b> A local model handles every step by default. A confidence check sends hard sections to Claude, only when the user allows it.</p>
+    <p><b>Evaluated, not eyeballed.</b> Every agent step is traced, and summaries and action items are scored for faithfulness before a prompt or model change ships.</p>
+  </section>
+
+  <nav class="next" aria-label="Projects"><a class="go" href="work.html">← All work</a><a class="go" href="case-atlas.html">Next: Atlas <span>→</span></a></nav>
+</main>
+<script src="site.js?v=32"></script>
+<script src="plates.js?v=32"></script>
+</body>
+</html>

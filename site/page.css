@@ -1,0 +1,33 @@
+/* Page headers and footer: plain type, no illustration. */
+.home-top { max-width:720px; margin:0 auto; padding:128px 16px 40px; }
+.home-top h1 { font:400 clamp(46px, 6vw, 72px)/1.02 "Newsreader", Georgia, serif; letter-spacing:-.02em; margin:0; }
+.home-top .role { margin:14px 0 0; font:italic 400 19px/1.4 "Newsreader", Georgia, serif; color:var(--muted); }
+.home-top .lead { margin:24px 0 0; font-size:17px; line-height:1.65; max-width:52ch; }
+.home-top .go { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:26px; font-size:15px; }
+.home-top .go a { text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; }
+.home-top .go a:hover { border-color:var(--ink); }
+.home-top .go a.first { font-weight:500; }
+.home-top + main { padding-top:24px; }
+
+.phead { max-width:720px; margin:0 auto; padding:128px 16px 8px; }
+.phead h1 { font:400 clamp(44px, 6vw, 64px)/1 "Newsreader", Georgia, serif; letter-spacing:-.02em; margin:0; }
+.phead .role { margin:12px 0 0; font:italic 400 18px/1.45 "Newsreader", Georgia, serif; color:var(--muted); }
+.phead + main { padding-top:40px; }
+
+.skills { margin:0; border-top:1px solid var(--line); }
+.skills div { display:grid; grid-template-columns:180px 1fr; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
+.skills dt { font:500 13px "DM Sans", sans-serif; color:var(--muted); }
+.skills dd { margin:0; font-size:15px; line-height:1.55; }
+.learn { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.learn li { padding:11px 0; border-bottom:1px solid var(--line); font-size:15px; line-height:1.45; }
+.learn li span { display:block; margin-top:2px; font-size:13.5px; color:var(--muted); }
+@media (max-width: 560px) { .skills div { grid-template-columns:1fr; gap:4px; } }
+
+/* Painted landscape behind the Home intro, faded into the page at top and bottom. */
+.home-hero { position:relative; }
+.home-hero .home-top { position:relative; padding-bottom:220px; }
+.home-hero + main { padding-top:0; }
+.vista { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent, #000 22%, #000 72%, transparent);
+          mask-image:linear-gradient(transparent, #000 22%, #000 72%, transparent); }
+@media (max-width: 560px) { .home-hero .home-top { padding-bottom:230px; } }

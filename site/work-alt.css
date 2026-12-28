@@ -1,0 +1,57 @@
+/* Shared by work-a/b/c and case-minutes. Loaded after site.css; only overrides, nothing site.css depends on. */
+
+/* Muted text in light mode was 4.3:1 on the page; darken it to clear AA for small text. */
+:root, :root[data-theme="light"] { --muted:#5c5b58; --plate-bg:var(--surface); }
+:root[data-theme="dark"] { --plate-bg:var(--surface); }
+
+/* The page band: a plain sentence under the title instead of an uppercase label. */
+.band .role { font-family:"DM Sans",system-ui,sans-serif; text-transform:none; letter-spacing:0; font-size:16px; color:var(--muted); }
+
+/* Section headings: quiet, but set as type, not a tiny caps label. */
+.alt h2 { font-family:"DM Sans",system-ui,sans-serif; font-size:15px; font-weight:500; letter-spacing:-.005em; text-transform:none; color:var(--ink); margin:0 0 20px; display:block; }
+.alt h2 .note { color:var(--muted); font-weight:400; margin-left:8px; }
+
+.alt a:focus-visible, .nav a:focus-visible, .toggle:focus-visible { outline:2px solid var(--ink); outline-offset:4px; border-radius:4px; }
+
+.alt .go { text-decoration:none; font-size:15px; }
+.alt .go span { display:inline-block; transition:transform .3s ease; }
+.alt .go:hover { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+.alt .go:hover span { transform:translateX(3px); }
+
+.plate { color:var(--ink); background:var(--plate-bg); border-radius:6px; margin:0; padding:clamp(12px,3vw,28px); }
+.plate svg { display:block; width:100%; height:auto; }
+
+@media (prefers-reduced-motion:reduce) { .alt * { transition:none !important; } }
+
+/* Index rows: Work page and home "Selected work". */
+.ix-list { border-top:1px solid var(--line); }
+.ix { display:grid; align-items:center; gap:0 24px; border-bottom:1px solid var(--line); text-decoration:none; transition:opacity .4s ease; }
+.ix .y { font-family:"Geist Mono",monospace; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.ix .n { font-size:17px; font-weight:500; letter-spacing:-.012em; }
+.ix .d { font-size:15px; line-height:1.5; color:var(--muted); transition:color .4s ease; }
+.ix .a { color:var(--muted); justify-self:end; transition:transform .4s ease, color .4s ease; }
+
+.proj-row { grid-template-columns:168px 1fr 20px; padding:22px 0; }
+.thumb { color:var(--ink); background:var(--plate-bg); border-radius:6px; padding:10px 12px; opacity:.72; transition:opacity .4s ease; }
+.thumb svg { display:block; width:100%; height:auto; }
+.thumb svg * { vector-effect:non-scaling-stroke; }
+.proj-row .top { display:flex; align-items:baseline; gap:12px; }
+.proj-row .d { display:block; margin-top:4px; }
+a.ix:hover .d, a.ix:focus-visible .d { color:var(--ink); }
+a.ix:hover .thumb, a.ix:focus-visible .thumb { opacity:1; }
+a.ix:hover .a, a.ix:focus-visible .a { color:var(--ink); transform:translateX(3px); }
+@media (hover:hover) { .ix-list:hover a.ix:not(:hover) { opacity:.45; } }
+
+.client-row { grid-template-columns:64px 200px 1fr; padding:15px 0; align-items:baseline; }
+.client-row .n { font-size:16px; }
+
+@media (max-width:640px) {
+  .proj-row { grid-template-columns:104px 1fr 14px; gap:0 16px; padding:18px 0; }
+  .thumb { padding:6px 7px; }
+  .proj-row .n { font-size:16px; }
+  .proj-row .d { font-size:14px; }
+  .client-row { grid-template-columns:1fr auto; }
+  .client-row .y { grid-column:2; grid-row:1; }
+  .client-row .n { grid-column:1; grid-row:1; }
+  .client-row .d { grid-column:1 / -1; grid-row:2; margin-top:2px; }
+}

@@ -4,22 +4,20 @@ Source for my personal site, **[alzureiqi.dev](https://alzureiqi.dev)**.
 
 ## Stack
 
-- Next.js 14 (App Router, static export)
-- Tailwind CSS
-- Newsreader, DM Sans, Geist Mono
-- GitHub Pages via GitHub Actions
+Plain static HTML, CSS and JavaScript in `site/`, with no build step. Fonts: Newsreader, DM Sans, Geist Mono.
+
+- `site.js` injects the nav, footer and theme toggle (light, dark, paper) on every page.
+- `paint.js` draws the Home hero landscape; `plates.js` draws the project line drawings.
+- `experience/`, `projects/` and `about/` hold redirects from the old site's URLs.
 
 ## Development
 
 ```bash
-npm install
-npm run dev     # http://localhost:3000
-npm run lint
-npm run build   # writes out/ (plus .nojekyll and CNAME)
+python3 -m http.server 8000 -d site   # http://localhost:8000
 ```
 
-One-page layout (`app/page.tsx`); /experience/, /projects/ and /about/ redirect to its sections. Content lives in `lib/content.ts` and `lib/site.ts`. Design notes: `docs/design/design-direction.md`. The day job appears only as "MLOps / AIOps @ Mobility Global"; no team details, dates, or duties.
+Design notes: `docs/design/design-direction.md`. The day job appears only as "MLOps / AIOps @ Mobility Global"; no team details, dates, or duties.
 
 ## Deploy
 
-Pushing to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
+Pushing to `main` publishes `site/` to GitHub Pages (`.github/workflows/deploy.yml`).
