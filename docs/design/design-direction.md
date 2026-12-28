@@ -219,3 +219,12 @@ Trimmed the same day:
 
 ### 2026-12-28 — Shipped
 The v7 design is live from `site/` as static HTML (see docs/decisions/0001). Before shipping: the Minutes numbers were removed; on Work, the clients are listed as "Education" (an educational institution), "Healthcare" (a healthcare service provider) and "Arqam SIL"; the mockup label is gone; meta and OG tags are added. Old URLs redirect.
+
+### 2026-12-28 — Horizon favicon
+Replaced the grey "AA" favicon with the Horizon mark: the Home hero landscape (sky, hills, treeline, water) in a circle. Its colours are fixed and the same in every theme. Ammar picked it from three concepts on Doop (canvas NPDL4h_FtV). The mark is favicon-only; the nav stays text.
+Files in `site/`:
+- `favicon.svg` (source)
+- `favicon.ico` (16/32/48)
+- `apple-touch-icon.png` (180, on the light page ground)
+- `icon-192.png` and `icon-512.png`
+- `site.webmanifest`
